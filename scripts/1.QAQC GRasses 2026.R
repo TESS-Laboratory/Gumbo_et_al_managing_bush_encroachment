@@ -2,7 +2,7 @@ library(tidyverse)
 library(stringi)
 library(dataMaid)
 
-GC <- read_csv ("data/March2026/Grasses2426Updated1.csv")
+GC <- read_csv ("data/processed/March2026/Grasses2426Updated1.csv")
 
 # ----------------------------
 # QUALITY CHECK (QC)
@@ -128,4 +128,4 @@ print("Cleaned data:")
 print(GC)
 
 ###### saving cleaned data
- #write_csv(GC, "data/March2026/Grasses2426Updated1.csv")
+ #write_csv(GC, "data/processed/March2026/Grasses2426Updated1.csv")

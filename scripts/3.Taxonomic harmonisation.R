@@ -6,14 +6,14 @@ library(tidyr)
 
 
 #load and clean data
-Woody <- read_csv("data/March2026/WOODYP2426OG.csv")
+Woody <- read_csv("data/raw/March2026/WOODYP2426OG.csv")
 
 # unique species
 unique_species <- unique(Woody$Species_name)
 unique_species
 
 # saving unique woody species
- write.csv(unique_species, "data/Harmonised Taxonomisation/Woody_UNIQUEspecies26.csv", row.names = FALSE)
+ write.csv(unique_species, "data/processed/Harmonised Taxonomisation/Woody_UNIQUEspecies26.csv", row.names = FALSE)
 
 
  #loading data of unique species
@@ -77,10 +77,10 @@ species_Harmonised <- species_Harmonised %>%
 
 
 # Save to file
-#write.csv(species_Harmonised, "data/Harmonised Taxonomisation/Harmonised_WPspp26.csv", row.names = FALSE)
+#write.csv(species_Harmonised, "data/processed/Harmonised Taxonomisation/Harmonised_WPspp26.csv", row.names = FALSE)
 
 
-#write.csv(best_matches, "data/Harmonised Taxonomisation/best_matches_WPspp.csv", row.names = FALSE)
+#write.csv(best_matches, "data/processed/Harmonised Taxonomisation/best_matches_WPspp.csv", row.names = FALSE)
 
 
 # Result summary
@@ -115,14 +115,14 @@ print(summary_table)
 
 # loading data and clean to remain with unique species
 
-Grass_species <-read_csv("data/March2026/Grasses2426OG.csv")
+Grass_species <-read_csv("data/raw/March2026/Grasses2426OG.csv")
 
 
 # extracting unique species
 unique_species <- unique(Grass_species$Species_name)
 unique_species
 
-#write.csv(unique_species, "data/Harmonised Taxonomisation/Grasses_UNIQUEspecies26.csv", row.names = FALSE)
+#write.csv(unique_species, "data/processed/Harmonised Taxonomisation/Grasses_UNIQUEspecies26.csv", row.names = FALSE)
 
 
 #loading data
@@ -185,6 +185,6 @@ Gspecies_Harmonised <- Gspecies_Harmonised %>%
 
 
 # Save to file
-write.csv(Gspecies_Harmonised, "data/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv", row.names = FALSE)
+write.csv(Gspecies_Harmonised, "data/processed/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv", row.names = FALSE)
 
 

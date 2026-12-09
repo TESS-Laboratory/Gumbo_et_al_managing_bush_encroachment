@@ -5,7 +5,7 @@ library(dataMaid)
 
 # Loading dataset
 
-WC <- read_csv("data/March2026/WOODYP2426OG.csv")
+WC <- read_csv("data/raw/March2026/WOODYP2426OG.csv")
 
 # ----------------------------
 # QUALITY CHECK (QC)
@@ -80,7 +80,7 @@ cat("\nQA/QC script completed. Check QAQC_Report.html for detailed results.\n")
 
 #################################################################### 
 
-WCdata <- read_csv("data/March2026/WOODYP2426.csv")
+WCdata <- read_csv("data/processed/March2026/WOODYP2426.csv")
 
 # Convert Spp_name to UTF-8 encoding
 WCdata <- WCdata %>%
@@ -172,6 +172,6 @@ print(logical_issues)
 head(WCdata)
 
 ###### saving cleaned data
-#write_csv(WCdata, "data/March2026/WOODYP2426.csv")
+#write_csv(WCdata, "data/processed/March2026/WOODYP2426.csv")
 
 #####################################################################

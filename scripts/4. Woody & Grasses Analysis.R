@@ -71,8 +71,8 @@ theme_beautiful <- function() {
 ####################################### DETERMINING WOODY PLANTS DENSITY
 
 # Loading data
-A <- read_csv("data/GEODE_Subplot_area.csv")
-B <- read.csv("data/March2026/WOODYP2426.csv", stringsAsFactors = FALSE)
+A <- read_csv("data/processed/GEODE_Subplot_area.csv")
+B <- read.csv("data/processed/March2026/WOODYP2426.csv", stringsAsFactors = FALSE)
 
 
 # Ensuring consistent column names (case-sensitive)
@@ -1627,7 +1627,7 @@ summary(custom_contrasts)
 
 # load data
 
-RSQTGdata <- read_csv("data/SHR_DPM_height_biomass_calibration_2025.csv")
+RSQTGdata <- read_csv("data/raw/SHR_DPM_height_biomass_calibration_2025.csv")
 
 ################## DPM HEIGHT ~ OVEN DRIED Dry_biomass_g. NO TRANSFORMATION
 # 2. Convert Dry_biomass_g from grams to kg/ha
@@ -1993,9 +1993,9 @@ ggsave(multi_pBiomass2_bc,
 ######   GRASS BIOMASS GRASS BIOMASS GRASS BIOMASS GRASS BIOMASS
 
 # Loading data
-heights_data <-  read_csv("data/March2026/Grasses2426Updated1.csv")
+heights_data <-  read_csv("data/processed/March2026/Grasses2426Updated1.csv")
 
-Grasses <- read_csv("data/March2026/Grasses2426Updated1.csv")
+Grasses <- read_csv("data/processed/March2026/Grasses2426Updated1.csv")
 
 
 # defining intercept and slope
