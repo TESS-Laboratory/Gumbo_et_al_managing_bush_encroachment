@@ -71,8 +71,8 @@ theme_beautiful <- function() {
 ####################################### DETERMINING WOODY PLANTS DENSITY
 
 # Loading data
-A <- read_csv("DATA/GEODE_Subplot_area.csv")
-B <- read.csv("DATA/March2026/WOODYP2426.csv", stringsAsFactors = FALSE)
+A <- read_csv("data/GEODE_Subplot_area.csv")
+B <- read.csv("data/March2026/WOODYP2426.csv", stringsAsFactors = FALSE)
 
 
 # Ensuring consistent column names (case-sensitive)
@@ -351,7 +351,7 @@ multi_panelTree <- (Treea / Treeb / Treed) +
   )
 
 ## saving plot
-ggsave(multi_panelTree, filename = "Plots/Tree density2.png",
+ggsave(multi_panelTree, filename = "outputs/Tree density2.png",
        width = 16, height = 14, units = "cm")
 
 
@@ -783,7 +783,7 @@ multi_panelSe <- (SeedVa/SeedVb/SeedVd) +   # "/" for stacking vertically, or "|
 
 
 ##ggsave multipanel grass richness
-ggsave(multi_panelSe,filename ="Plots/Seedling density2.png",
+ggsave(multi_panelSe,filename ="outputs/Seedling density2.png",
            width = 16, height = 14, units = "cm")
 
 #################################### HYPOTHESIS TESTING SEEDLINGS
@@ -1183,7 +1183,7 @@ multi_panelSap <- (SapVa/SapVb/SapVd) +   # "/" for stacking vertically, or "|" 
 
 
 ##ggsave multipanel grass richness
-ggsave(multi_panelSap,filename ="Plots/Sapling density.png",
+ggsave(multi_panelSap,filename ="outputs/Sapling density.png",
        width = 16, height = 14, units = "cm")
 
 
@@ -1302,7 +1302,7 @@ RespVio <- ggplot(resprouts_df, aes(x = Treatment, y = No_of_resprouts,
 
 
 ##saving Violin PLOT - resprouts
-#ggsave(RespVio,filename ="Plots/RESPROUTS VIOLIN26 plot.png",
+#ggsave(RespVio,filename ="outputs/RESPROUTS VIOLIN26 plot.png",
 #width = 16, height = 14, units = "cm")  
 
 
@@ -1412,7 +1412,7 @@ Resp2 <- (RespVio/Resp) +   # "/" for stacking vertically, or "|" for side-by-si
 
 
 ### saving plot
-ggsave(Resp2,filename ="Plots/ 3Violin Resprouts.png",
+ggsave(Resp2,filename ="outputs/3Violin Resprouts.png",
        width = 16, height = 14, units = "cm") 
 
 
@@ -1579,7 +1579,7 @@ multi_sp2 <- ggplot(emm_results, aes(x = response, y = Species_name,
 
 # saving
 ggsave(multi_sp2,
-       filename = "Plots/Resprouting_SpeciesN3.png",
+       filename = "outputs/Resprouting_SpeciesN3.png",
        width = 16, height = 14, units = "cm")
 
 
@@ -1627,7 +1627,7 @@ summary(custom_contrasts)
 
 # load data
 
-RSQTGdata <- read_csv("DATA/SHR_DPM_height_biomass_calibration_2025.csv")
+RSQTGdata <- read_csv("data/SHR_DPM_height_biomass_calibration_2025.csv")
 
 ################## DPM HEIGHT ~ OVEN DRIED Dry_biomass_g. NO TRANSFORMATION
 # 2. Convert Dry_biomass_g from grams to kg/ha
@@ -1687,7 +1687,7 @@ DPM <- ggplot(RSQTGdata, aes(x = DPM_height_cm, y = Biomass_kg_ha)) +
   )
 
 ## saving plot
-#ggsave(DPM,filename ="Plots/DPM&Biomass.png",width = 16, height = 14, units = "cm")  
+#ggsave(DPM,filename ="outputs/DPM&Biomass.png",width = 16, height = 14, units = "cm")  
 
 
 # MODEL performance
@@ -1754,7 +1754,7 @@ RLMB <- ggplot(RSQTGdata, aes(x = log_DPM_height_cm, y = log_Biomass_kg_ha)) +
 
 ## ggsave plot
 
-#ggsave(RLMB, filename = "Plots/ LogBiomass - RLM.png",width = 16, height = 14, units = "cm")   
+#ggsave(RLMB, filename = "outputs/LogBiomass - RLM.png",width = 16, height = 14, units = "cm")   
 
 
 ####
@@ -1981,7 +1981,7 @@ multi_pBiomass2_bc <- (RLMB / BiasC2_bc) +
 
 # saving plot
 ggsave(multi_pBiomass2_bc,
-       filename = "Plots/ModelComparison-BIOMASS-BiasC.png",
+       filename = "outputs/ModelComparison-BIOMASS-BiasC.png",
        width = 16, height = 14, units = "cm")
 
 
@@ -1993,9 +1993,9 @@ ggsave(multi_pBiomass2_bc,
 ######   GRASS BIOMASS GRASS BIOMASS GRASS BIOMASS GRASS BIOMASS
 
 # Loading data
-heights_data <-  read_csv("DATA/March2026/Grasses2426Updated1.csv")
+heights_data <-  read_csv("data/March2026/Grasses2426Updated1.csv")
 
-Grasses <- read_csv("DATA/March2026/Grasses2426Updated1.csv")
+Grasses <- read_csv("data/March2026/Grasses2426Updated1.csv")
 
 
 # defining intercept and slope
@@ -2266,7 +2266,7 @@ multi_panelBiom_bc <- (GbA_bc / Gbb_bc / Gbc_bc) +
 
 # save multi-panel plot
 ggsave(multi_panelBiom_bc,
-       filename = "Plots/GrassBiomass BA.png",
+       filename = "outputs/GrassBiomass BA.png",
        width = 16, height = 14, units = "cm")
 
 
@@ -2339,7 +2339,7 @@ plot_seed <- ggplot(scatter_data,
         strip.text   = element_text(size = 11))
 
 # SAVING
-ggsave(plot_seed, filename = "Plots/GrassBiomass VS SeedlingDensity.png",
+ggsave(plot_seed, filename = "outputs/GrassBiomass VS SeedlingDensity.png",
        width = 16, height = 14, units = "cm", dpi = 300, bg = "white")
 
 
@@ -2578,7 +2578,7 @@ multi_panelRich <- (GrRa/GrRb/ GrRD) +   # "/" for stacking vertically, or "|" f
   )
 
 #saving plot
-  ggsave(multi_panelRich,filename ="Plots/GrassRICHNESS BA.png",
+  ggsave(multi_panelRich,filename ="outputs/GrassRICHNESS BA.png",
        width = 16, height = 14, units = "cm")  
 
 
@@ -2929,7 +2929,7 @@ SWmulti_panel <- (GSWa/GSWb/GSWD) +   # "/" for stacking vertically, or "|" for 
     plot.tag = element_text(size = 10, hjust = 0))  # Ensure left alignment
   
 ##ggsave multipanel plot
- ggsave(SWmulti_panel,filename ="Plots/Grass DIVERSITY ba.png",
+ ggsave(SWmulti_panel,filename ="outputs/Grass DIVERSITY ba.png",
        width = 16, height = 14, units = "cm")
 
 
