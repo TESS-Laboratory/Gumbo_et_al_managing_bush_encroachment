@@ -2,7 +2,8 @@ library(tidyverse)
 library(stringi)
 library(dataMaid)
 
-GC <- read_csv ("data/processed/March2026/Grasses2426Updated1.csv")
+# Read the original (raw) grass survey data; cleaned output is written to data/processed/ at the end
+GC <- read_csv("data/raw/March2026/Grasses2426OG.csv")
 
 # ----------------------------
 # QUALITY CHECK (QC)
@@ -127,5 +128,22 @@ print(unique_species)
 print("Cleaned data:")
 print(GC)
 
+###### Applying harmonised species names
+# Replace field names with accepted World Flora Online names from the harmonised
+# grass species table. That table is created by "3.Taxonomic harmonisation.R",
+# which works only from the raw data, so it can be run before this step.
+# Names with no harmonised match (e.g. "sp." records and missing values) are kept as recorded.
+grass_names <- read_csv(
+  "data/processed/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv",
+  col_select = c(Species_name, scientificName)
+)
+
+n_rows_before <- nrow(GC)
+GC <- GC %>%
+  left_join(grass_names, by = "Species_name") %>%
+  mutate(Species_name = coalesce(scientificName, Species_name)) %>%
+  select(-scientificName)
+stopifnot(nrow(GC) == n_rows_before)  # join must not duplicate rows
+
 ###### saving cleaned data
- #write_csv(GC, "data/processed/March2026/Grasses2426Updated1.csv")
+write_csv(GC, "data/processed/March2026/Grasses2426Updated1.csv")
