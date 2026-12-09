@@ -43,13 +43,20 @@ Provide a brief description of all key datasets and scripts included in the repo
 
 ### Data
 
+Input data are split into *data/raw/* (original field data, never edited) and *data/processed/* (files created by the scripts or by data cleaning).
+
 | File | Description |
 |------|-------------|
-| *field_data.csv* | Field observations used for model calibration. |
-| *training_points.gpkg* | Training dataset. |
-| *validation_points.gpkg* | Independent validation dataset. |
-
-If datasets cannot be shared openly, explain why.
+| *data/raw/March2026/Grasses2426OG.csv* | Grass survey data (2024 and 2026), as entered, before cleaning and taxonomic harmonisation. |
+| *data/raw/March2026/WOODYP2426OG.csv* | Woody plant survey data (2024 and 2026), as entered, before cleaning and taxonomic harmonisation. |
+| *data/raw/SHR_DPM_height_biomass_calibration_2025.csv* | Disc pasture meter settling heights and harvested dry grass biomass (April 2025), used to calibrate grass biomass estimates. |
+| *data/raw/Coordinates/Coordinates GEODE+garmin/Coordinates SHR.xlsx* | Approximate plot locations recorded with a handheld Garmin GPS (see the *Readme.txt* in the same folder). |
+| *data/processed/March2026/Grasses2426Updated1.csv* | Cleaned grass survey data (2024 and 2026), output of *1.QAQC GRasses 2026.R*. |
+| *data/processed/March2026/WOODYP2426.csv* | Cleaned woody plant survey data (2024 and 2026), output of *2.QAQC-Woody.R*. |
+| *data/processed/GEODE_Subplot_area.csv* | Subplot areas calculated from high-precision Geode GNSS coordinates of the subplot corners. |
+| *data/processed/Harmonised Taxonomisation/Harmonised_WPspp26.csv* | Woody plant species names harmonised against the World Flora Online backbone, output of *3.Taxonomic harmonisation.R*. |
+| *data/processed/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv* | Grass species names harmonised against the World Flora Online backbone, output of *3.Taxonomic harmonisation.R*. |
+| *classification.csv* (not included) | World Flora Online taxonomic backbone needed by *3.Taxonomic harmonisation.R*. Too large for GitHub; download it from World Flora Online and place it in the project folder. **TODO: add the source URL and version used.** |
 
 ---
 
