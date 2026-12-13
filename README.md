@@ -1,45 +1,36 @@
-# Template Readme for TESS Lab Repositories
 
-*This document provides the recommended README template for GitHub repositories accompanying research projects, publications, datasets and software developed within TESS Lab. All public repositories should follow this structure where appropriate to ensure they contain the essential information needed to understand, reproduce and reuse the work.
+# Project overview
 
----
+This repository supports research on managing woody plant encroachment on a holistically 
+managed rangeland in a semi-arid African savanna, conducted in partnership with Shangani Holistic
+as part of the Oppenheimer Programme in African Landscape Systems (OPALS; https://opals-exeter.org/). 
 
-# REPLACE WITH PROJECT TITLE
+This study assessed how targeted woody plant encroachment management interventions impacted 
+woody plant densities across life-history stages and the cascading effects on grass
+productivity and community composition.
 
+The repository contains raw and processed data, analysis scripts, and output figures.
 
-This repository contains the data and code used to reproduce the analyses, figures and tables presented in:
+A static version of this repo is available at: 
 
-> Author A., Author B. & Author C. (Year). *Paper title*. Journal. DOI: https://doi.org/...
-
-A permanent version of this repository is archived at [![DOI](https://zenodo.org/badge/DOI/...svg)](...)
+Contact: Tapiwa Gumbo (tg488@exeter.ac.uk) and/or Andrew Cunliffe (a.cunliffe@exeter.ac.uk)
 
 Use of this code is licensed under [![Licence: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](...)
 
-Contact Author A. and/or Author B at EMAIL.
-
-
 ---
 
-## Project overview
 
-Provide a brief overview of the project (approximately 2–4 sentences), including the research question or objective, the study system or data, and the purpose of the repository.
+## **Repository contents**
 
----
+## Scripts
 
-## Repository contents
-Provide a brief description of all key datasets and scripts included in the repository.
+|Script |   Description |
+|---|---|
+| `scripts/01_taxonomic_harmonisation.R` | Taxonomic harmonisation for grasses and woody plants using the World Flora Online backbone. |
+| `scripts/02_qaqc_grasses.R` | Quality assurance and quality control for 2026 grass survey data. |
+| `scripts/03_qaqc_woody.R` | Quality assurance and quality control for woody plant survey data. |
+| `scripts/04_analysis.R` | Statistical analysis and figure generation for woody plants and grasses.|
 
-### Scripts
-*(It is good practice to number scripts when the workflow is sequential (`01_`, `02_`, `03_`...), unless using [Targets](https://books.ropensci.org/targets/))*
-
-| Script | Description |
-|---------|-------------|
-| *01_download_data.R* | Downloads or imports raw datasets. |
-| *02_preprocess_data.R* | Cleans and prepares datasets for analysis. |
-| *03_train_models.R* | Fits statistical or machine learning models. |
-| *04_validation.R* | Performs model validation and accuracy assessment. |
-| *05_generate_figures.R* | Produces all manuscript figures. |
-| *06_tables.R* | Produces manuscript tables and supplementary outputs. |
 
 ### Data
 
@@ -51,75 +42,68 @@ Input data are split into *data/raw/* (original field data, never edited) and *d
 | *data/raw/March2026/WOODYP2426OG.csv* | Woody plant survey data (2024 and 2026), as entered, before cleaning and taxonomic harmonisation. |
 | *data/raw/SHR_DPM_height_biomass_calibration_2025.csv* | Disc pasture meter settling heights and harvested dry grass biomass (April 2025), used to calibrate grass biomass estimates. |
 | *data/raw/Coordinates/Coordinates GEODE+garmin/Coordinates SHR.xlsx* | Approximate plot locations recorded with a handheld Garmin GPS (see the *Readme.txt* in the same folder). |
-| *data/processed/March2026/Grasses2426Updated1.csv* | Cleaned grass survey data (2024 and 2026), output of *1.QAQC GRasses 2026.R*. |
-| *data/processed/March2026/WOODYP2426.csv* | Cleaned woody plant survey data (2024 and 2026), output of *2.QAQC-Woody.R*. |
+| *data/processed/March2026/Grasses2426Updated1.csv* | Cleaned grass survey data (2024 and 2026), output of *02_qaqc_grasses.R*. |
+| *data/processed/March2026/WOODYP2426.csv* | Cleaned woody plant survey data (2024 and 2026), output of *03_qaqc_woody.R*. |
 | *data/processed/GEODE_Subplot_area.csv* | Subplot areas calculated from high-precision Geode GNSS coordinates of the subplot corners. |
-| *data/processed/Harmonised Taxonomisation/Harmonised_WPspp26.csv* | Woody plant species names harmonised against the World Flora Online backbone, output of *3.Taxonomic harmonisation.R*. |
-| *data/processed/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv* | Grass species names harmonised against the World Flora Online backbone, output of *3.Taxonomic harmonisation.R*. |
-| *classification.csv* (not included) | World Flora Online taxonomic backbone needed by *3.Taxonomic harmonisation.R*. Too large for GitHub; download it from World Flora Online and place it in the project folder. **TODO: add the source URL and version used.** |
+| *data/processed/Harmonised Taxonomisation/Harmonised_WPspp26.csv* | Woody plant species names harmonised against the World Flora Online backbone, output of *01_taxonomic_harmonisation.R*. |
+| *data/processed/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv* | Grass species names harmonised against the World Flora Online backbone, output of *01_taxonomic_harmonisation.R*. |
+| *classification.csv* (not included) | World Flora Online taxonomic backbone needed by *3.Taxonomic harmonisation.R*. Too large for GitHub; download it from World Flora Online and place it in the project folder. The WFO backbone was downloaded from www.worldfloraonline.org/downloadData on 12/01/2026. |
 
 ---
 
-## Getting started
-
-Clone this repository and review the project overview and repository structure before running the analysis. 
-
-TESS Lab projects typically use [renv](https://rstudio.github.io/renv/) to record package dependencies and software versions. 
-Where an renv.lock file is included, restore the project environment before running any analyses:
-```r
-renv::restore()
-```
-
-## Running the analysis
-
-Unless otherwise stated, scripts should be run in numerical order:
-
-1. *01_download_data.R*
-2. *02_preprocess_data.R*
-3. *03_train_models.R*
-4. *04_validation.R*
-5. *05_generate_figures.R*
-6. *06_tables.R*
+## Plots
+|File |    Description |
+|:---|:---|
+| `Plots/` |    Figures generated from analysis scripts. | 
 
 ---
 
+## **Getting started**
 
-## Recommended practice
+   Clone this repository and review the project overview and repository structure before running the analysis.
 
-- Use consistent directory names (`data`, `scripts`, `outputs`, `docs`) across repositories.
-- Never modify files in (`data/raw/`). Store original input data in (`data/raw/`) and write all intermediate and processed datasets to (`data/processed/`) (or another appropriate output directory).
-- Include a table of every important script and dataset — this is often the most useful part for new users.
-- Include ORCID IDs for repository contributors to improve attribution and researcher traceability.
-- If data cannot be shared (e.g. commercial satellite imagery or confidential field data), explain exactly why and state what substitute or sample data are included instead.
-- Use `renv.lock` to record package dependencies and software versions.
-- Archive a permanent release of the repository (e.g. using Zenodo) and cite the DOI in the associated publication.
-- Include a LICENSE file (we normally use the GNU GPL v3 licence in TESS Lab)
+## 1. Cloning the repository:
+a.From terminal
 
-### Optional enhancements
-- It can be very helpful to include workflow visualisations (we often create these in [draw.io](https://app.diagrams.net/))
-- Funding acknowledgement if applicable
-- Italicise filenames in tables and text (a nice touch that improves readability).
-- Project logo
+  git clone https://github.com/TESS-Laboratory/Gumbo_et_al_managing_bush_encroachment.git
 
----
+b.From RStudio
 
-## Checklist 
- Every repository should include
+   File → New Project → Version Control → Git
+   Paste the repository URL: https://github.com/TESS-Laboratory/Gumbo_et_al_managing_bush_encroachment
+   Choose a local directory → Create Project
 
-✔ Clear project title
+## 2. Setting up the R environment
 
-✔ Short project description (2–4 sentences)
+This project uses *renv* to ensure reproducibility. 
 
-✔ Citation to associated paper/preprint
+**Install the pinned package versions:**
 
-✔ Repository structure
+*renv::restore()*
 
-✔ Complete list of scripts (numbered where execution order matters)
+**If renv is not yet installed:**
 
-✔ Description of all key input and output datasets
+   *install.packages("renv")*
+   
+   *renv::restore()*
 
-✔ Instructions for reproducing the analysis
+## 3. Running the analysis
 
-✔ Licence
+  Unless otherwise stated, scripts should be run in numerical order:
 
-✔ Contact name and email
+   1.`scripts/01_taxonomic_harmonisation.R`  
+  
+   2.`scripts/02_qaqc_grasses.R` 
+  
+   3.`scripts/03_qaqc_woody.R`  
+  
+   4.`scripts/04_analysis.R` 
+
+   
+---  
+## **ACKNOWLEDGEMENTS** 
+
+We sincerely thank the Oppenheimer Programme in African Landscape Systems (OPALS), 
+supported by Oppenheimer Generations Research and Conservation, 
+the University of Exeter, Sarah Turvill, and Shangani Holistic Ranch, for their 
+financial and institutional support. 
