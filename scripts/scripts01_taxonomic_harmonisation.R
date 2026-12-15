@@ -33,7 +33,9 @@ unique_species
  # Extracting species names from the dataframe
  species_list <- africa_species
 
-
+# Download WFO backbone (run this only once)
+   # WFO.download()
+ 
 # Loading WFO backbone into memory
 WFO.remember()  # assumes 'classification.csv' is in working directory
 
@@ -69,7 +71,8 @@ harmonised_info <- best_matches[, selected_columns]
 
 
 
-species_Harmonised <- cbind(africa_species, harmonised_info)
+species_Harmonised <- tibble(Species_name = africa_species) %>%
+  bind_cols(as_tibble(harmonised_info))
 
 
 species_Harmonised <- species_Harmonised %>%

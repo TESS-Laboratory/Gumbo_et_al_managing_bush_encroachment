@@ -42,12 +42,12 @@ Input data are split into *data/raw/* (original field data, never edited) and *d
 | *data/raw/March2026/WOODYP2426OG.csv* | Woody plant survey data (2024 and 2026), as entered, before cleaning and taxonomic harmonisation. |
 | *data/raw/SHR_DPM_height_biomass_calibration_2025.csv* | Disc pasture meter settling heights and harvested dry grass biomass (April 2025), used to calibrate grass biomass estimates. |
 | *data/raw/Coordinates/Coordinates GEODE+garmin/Coordinates SHR.xlsx* | Approximate plot locations recorded with a handheld Garmin GPS (see the *Readme.txt* in the same folder). |
+| *data/raw/WFO_Backbone/classification.csv*  | World Flora Online taxonomic backbone needed by *01_taxonomic_harmonisation.R*. The WFO backbone was downloaded from www.worldfloraonline.org/downloadData on 13/01/2026. Too large for GitHub; download it from World Flora Online and place it in the project folder.  |
 | *data/processed/March2026/Grasses2426Updated1.csv* | Cleaned grass survey data (2024 and 2026), output of *02_qaqc_grasses.R*. |
 | *data/processed/March2026/WOODYP2426.csv* | Cleaned woody plant survey data (2024 and 2026), output of *03_qaqc_woody.R*. |
 | *data/processed/GEODE_Subplot_area.csv* | Subplot areas calculated from high-precision Geode GNSS coordinates of the subplot corners. |
 | *data/processed/Harmonised Taxonomisation/Harmonised_WPspp26.csv* | Woody plant species names harmonised against the World Flora Online backbone, output of *01_taxonomic_harmonisation.R*. |
 | *data/processed/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv* | Grass species names harmonised against the World Flora Online backbone, output of *01_taxonomic_harmonisation.R*. |
-| *classification.csv* (not included) | World Flora Online taxonomic backbone needed by *3.Taxonomic harmonisation.R*. Too large for GitHub; download it from World Flora Online and place it in the project folder. The WFO backbone was downloaded from www.worldfloraonline.org/downloadData on 12/01/2026. |
 
 ---
 

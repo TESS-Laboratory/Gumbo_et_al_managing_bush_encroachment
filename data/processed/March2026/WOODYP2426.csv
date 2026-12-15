@@ -16428,10 +16428,10 @@ Year,Site,Plot,Subplot,Fencing,Encroachment_level,Treatment,Species_name,Max_hei
 2024,C,4,Z1,Fenced,High,F,Combretum zeyheri,0.8,NA,NA,NA,NA
 2024,C,4,Z1,Fenced,High,F,Combretum zeyheri,1,NA,NA,NA,NA
 2024,C,4,Z1,Fenced,High,F,Combretum zeyheri,1.1,NA,NA,NA,NA
-2024,C,4,Z1,Fenced,High,F,Cordia monoica Roxb,0.3,NA,NA,NA,NA
-2024,C,4,Z1,Fenced,High,F,Cordia monoica Roxb,0.6,NA,NA,NA,NA
-2024,C,4,Z1,Fenced,High,F,Cordia monoica Roxb,1.2,NA,NA,NA,NA
-2024,C,4,Z1,Fenced,High,F,Cordia monoica Roxb,1.4,NA,NA,NA,NA
+2024,C,4,Z1,Fenced,High,F,Cordia monoica,0.3,NA,NA,NA,NA
+2024,C,4,Z1,Fenced,High,F,Cordia monoica,0.6,NA,NA,NA,NA
+2024,C,4,Z1,Fenced,High,F,Cordia monoica,1.2,NA,NA,NA,NA
+2024,C,4,Z1,Fenced,High,F,Cordia monoica,1.4,NA,NA,NA,NA
 2024,C,4,Z1,Fenced,High,F,Dichrostachys cinerea,2.2,NA,NA,NA,NA
 2024,C,4,Z1,Fenced,High,F,Dichrostachys cinerea,2.2,NA,NA,NA,NA
 2024,C,4,Z1,Fenced,High,F,Dichrostachys cinerea,2.2,NA,NA,NA,NA
@@ -16739,7 +16739,7 @@ Year,Site,Plot,Subplot,Fencing,Encroachment_level,Treatment,Species_name,Max_hei
 2024,C,4,Z2,Fenced,High,F,Combretum zeyheri,0.3,NA,NA,NA,NA
 2024,C,4,Z2,Fenced,High,F,Combretum zeyheri,0.9,NA,NA,NA,NA
 2024,C,4,Z2,Fenced,High,F,Combretum zeyheri,1.2,NA,NA,NA,NA
-2024,C,4,Z2,Fenced,High,F,Cordia monoica Roxb,0.8,NA,NA,NA,NA
+2024,C,4,Z2,Fenced,High,F,Cordia monoica,0.8,NA,NA,NA,NA
 2024,C,4,Z2,Fenced,High,F,Dichrostachys cinerea,2,NA,NA,NA,NA
 2024,C,4,Z2,Fenced,High,F,Dichrostachys cinerea,3,NA,NA,NA,NA
 2024,C,4,Z2,Fenced,High,F,Dichrostachys cinerea,4,NA,NA,NA,NA
