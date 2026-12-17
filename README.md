@@ -27,7 +27,7 @@ Use of this code is licensed under [![Licence: GPL v3](https://img.shields.io/ba
 |Script |   Description |
 |---|---|
 | `scripts/01_taxonomic_harmonisation.R` | Taxonomic harmonisation for grasses and woody plants using the World Flora Online backbone. |
-| `scripts/02_qaqc_grasses.R` | Quality assurance and quality control for 2026 grass survey data. |
+| `scripts/02_qaqc_grasses.R` | Quality assurance and quality control for grass survey data. |
 | `scripts/03_qaqc_woody.R` | Quality assurance and quality control for woody plant survey data. |
 | `scripts/04_analysis.R` | Statistical analysis and figure generation for woody plants and grasses.|
 
@@ -51,10 +51,10 @@ Input data are split into *data/raw/* (original field data, never edited) and *d
 
 ---
 
-## Plots
+## Outputs
 |File |    Description |
 |:---|:---|
-| `Plots/` |    Figures generated from analysis script. | 
+| `outputs/` |    Figures generated from analysis script. | 
 
 ---
 

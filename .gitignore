@@ -47,3 +47,7 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# exclude WFO
+data/raw/WFO_Backbone/
+data/raw/WFO_Backbone.zip/
