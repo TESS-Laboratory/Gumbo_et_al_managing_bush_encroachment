@@ -50,4 +50,4 @@ rsconnect/
 
 # exclude WFO
 data/raw/WFO_Backbone/
-data/raw/WFO_Backbone.zip/
+data/raw/WFO_Backbone.zip
